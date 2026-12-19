@@ -1,6 +1,6 @@
 import { ConflictException, Injectable } from '@nestjs/common';
 import * as bcrypt from 'bcryptjs';
-import { Prisma } from '../generated/prisma/client';
+import { Prisma, Role } from '../generated/prisma/client';
 import { UsersService } from '../users/users.service';
 import { RegisterDto } from './register.dto';
 
@@ -19,6 +19,7 @@ export class AuthService {
         lastName: dto.lastName,
         email: dto.email,
         passwordHash,
+        role: Role.CUSTOMER,
       });
       return this.users.toPublic(user);
     } catch (err) {
