@@ -1,19 +1,19 @@
 import { Injectable } from '@nestjs/common';
-import { PublicUser, User } from './user.entity';
+import { Prisma, User } from '../generated/prisma/client';
+import { PrismaService } from '../prisma/prisma.service';
+
+export type PublicUser = Omit<User, 'passwordHash'>;
 
 @Injectable()
 export class UsersService {
-  private readonly users: User[] = [];
-  private nextId = 1;
+  constructor(private readonly prisma: PrismaService) {}
 
-  findByEmail(email: string): User | undefined {
-    return this.users.find((u) => u.email === email.toLowerCase());
+  findByEmail(email: string): Promise<User | null> {
+    return this.prisma.user.findUnique({ where: { email: email.toLowerCase() } });
   }
 
-  create(data: Omit<User, 'id' | 'createdAt'>): User {
-    const user: User = { ...data, email: data.email.toLowerCase(), id: this.nextId++, createdAt: new Date() };
-    this.users.push(user);
-    return user;
+  create(data: Prisma.UserCreateInput): Promise<User> {
+    return this.prisma.user.create({ data: { ...data, email: data.email.toLowerCase() } });
   }
 
   toPublic({ passwordHash, ...rest }: User): PublicUser {

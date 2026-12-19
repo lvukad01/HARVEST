@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17
+    container_name: harvest-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: harvest
+      POSTGRES_PASSWORD: harvest
+      POSTGRES_DB: harvest
+    ports:
+      - "5433:5432"
+    volumes:
+      - harvest-db-data:/var/lib/postgresql/data
+
+volumes:
+  harvest-db-data:

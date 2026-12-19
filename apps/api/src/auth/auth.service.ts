@@ -1,5 +1,6 @@
 import { ConflictException, Injectable } from '@nestjs/common';
 import * as bcrypt from 'bcryptjs';
+import { Prisma } from '../generated/prisma/client';
 import { UsersService } from '../users/users.service';
 import { RegisterDto } from './register.dto';
 
@@ -8,16 +9,23 @@ export class AuthService {
   constructor(private readonly users: UsersService) {}
 
   async register(dto: RegisterDto) {
-    if (this.users.findByEmail(dto.email)) {
+    if (await this.users.findByEmail(dto.email)) {
       throw new ConflictException('Korisnik s tim emailom već postoji');
     }
     const passwordHash = await bcrypt.hash(dto.password, 10);
-    const user = this.users.create({
-      firstName: dto.firstName,
-      lastName: dto.lastName,
-      email: dto.email,
-      passwordHash,
-    });
-    return this.users.toPublic(user);
+    try {
+      const user = await this.users.create({
+        firstName: dto.firstName,
+        lastName: dto.lastName,
+        email: dto.email,
+        passwordHash,
+      });
+      return this.users.toPublic(user);
+    } catch (err) {
+      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
+        throw new ConflictException('Korisnik s tim emailom već postoji');
+      }
+      throw err;
+    }
   }
 }
