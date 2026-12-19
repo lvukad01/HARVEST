@@ -23,6 +23,15 @@ importers:
       '@nestjs/platform-express':
         specifier: ^11.0.0
         version: 11.2.14(@nestjs/common@11.2.14(class-transformer@0.5.1)(class-validator@0.14.4)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.14)
+      bcryptjs:
+        specifier: ^3.0.0
+        version: 3.0.3
+      class-transformer:
+        specifier: ^0.5.1
+        version: 0.5.1
+      class-validator:
+        specifier: ^0.14.1
+        version: 0.14.4
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
@@ -927,6 +936,10 @@ packages:
   baseline-browser-mapping@2.11.44:
     resolution: {integrity: sha512-PLpJYAY52EQ4M5wQLvf3P4xUN5YkMKgvSj4blxNwUphH7AqgHzXSscLg1xGVHJp0Q7bWAONvTQ8NjUo3R5ERIw==}
     engines: {node: '>=6.0.0'}
+    hasBin: true
+
+  bcryptjs@3.0.3:
+    resolution: {integrity: sha512-GlF5wPWnSa/X5LKM1o0wz0suXIINz1iHRLvTS+sLyi7XPbe5ycmYI3DlZqVGZZtDgl4DmasFg7gOB3JYbphV5g==}
     hasBin: true
 
   bl@4.1.0:
@@ -2612,8 +2625,7 @@ snapshots:
     dependencies:
       csstype: 3.2.4
 
-  '@types/validator@13.15.11':
-    optional: true
+  '@types/validator@13.15.11': {}
 
   '@vitejs/plugin-react@5.2.0(vite@7.3.8(@types/node@22.20.8)(terser@5.51.4))':
     dependencies:
@@ -2780,6 +2792,8 @@ snapshots:
 
   baseline-browser-mapping@2.11.44: {}
 
+  bcryptjs@3.0.3: {}
+
   bl@4.1.0:
     dependencies:
       buffer: 5.7.1
@@ -2857,15 +2871,13 @@ snapshots:
 
   chrome-trace-event@1.0.4: {}
 
-  class-transformer@0.5.1:
-    optional: true
+  class-transformer@0.5.1: {}
 
   class-validator@0.14.4:
     dependencies:
       '@types/validator': 13.15.11
       libphonenumber-js: 1.13.19
       validator: 13.15.35
-    optional: true
 
   cli-cursor@3.1.0:
     dependencies:
@@ -3229,8 +3241,7 @@ snapshots:
     optionalDependencies:
       graceful-fs: 4.2.12
 
-  libphonenumber-js@1.13.19:
-    optional: true
+  libphonenumber-js@1.13.19: {}
 
   lines-and-columns@1.2.4: {}
 
@@ -3706,8 +3717,7 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  validator@13.15.35:
-    optional: true
+  validator@13.15.35: {}
 
   vary@1.1.2: {}
 
