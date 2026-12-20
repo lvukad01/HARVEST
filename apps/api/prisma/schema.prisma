@@ -22,6 +22,27 @@ model User {
   passwordHash String   @map("password_hash")
   role         Role     @default(CUSTOMER)
   createdAt    DateTime @default(now()) @map("created_at")
-
+  opgRequest   OpgRequest?
+  
   @@map("users")
+}
+enum OpgRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model OpgRequest {
+  id          Int              @id @default(autoincrement())
+  name        String
+  oib         String           @unique
+  address     String
+  contact     String
+  description String?
+  status      OpgRequestStatus @default(PENDING)
+  createdAt   DateTime         @default(now()) @map("created_at")
+  userId      Int              @unique @map("user_id")
+  user        User             @relation(fields: [userId], references: [id])
+
+  @@map("opg_requests")
 }
