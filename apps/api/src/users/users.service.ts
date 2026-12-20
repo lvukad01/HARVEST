@@ -11,7 +11,7 @@ export class UsersService {
   findByEmail(email: string): Promise<User | null> {
     return this.prisma.user.findUnique({ where: { email: email.toLowerCase() } });
   }
-  
+
   findById(id: number): Promise<User | null> {
     return this.prisma.user.findUnique({ where: { id } });
   }
