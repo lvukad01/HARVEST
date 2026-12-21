@@ -1,5 +1,6 @@
 import KorisnikIzbornik from "./components/KorisnikIzbornik";
 import Prijava from "./pages/Prijava/Prijava";
+import Profil from "./pages/Profil/Profil";
 import ZahtjevOpg from "./pages/ZahtjevOpg/ZahtjevOpg";
 
 export default function App() {
@@ -9,6 +10,9 @@ export default function App() {
   }
   if (window.location.pathname === "/prijava") {
     return <Prijava />;
+  }
+  if (window.location.pathname === "/profil") {
+    return <Profil />;
   }
 
   return (

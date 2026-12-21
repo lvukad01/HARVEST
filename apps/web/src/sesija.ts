@@ -69,3 +69,8 @@ export async function odjava() {
   obrisiPrijavu();
   window.location.href = "/";
 }
+
+// Nakon promjene imena/prezimena na profilu
+export function azurirajKorisnika(korisnik: Korisnik) {
+  localStorage.setItem(KLJUC_KORISNIK, JSON.stringify(korisnik));
+}

@@ -59,12 +59,14 @@ body { margin: 0; }
 }
 .topbar { gap: 1rem; }
 .logo,
-.korisnik span { white-space: nowrap; }
+.korisnik a { white-space: nowrap; }
+.korisnik-kratko { display: none; }
 
-/* Mobitel: manji razmaci, ime korisnika se ne prikazuje (ostaje gumb Odjava) */
+/* Mobitel: manji razmaci, umjesto imena korisnika piše samo "Profil" */
 @media (max-width: 480px) {
   .topbar { padding: 0.75rem 1rem; }
   .logo { font-size: 1.15rem; }
   .korisnik { gap: 0.75rem; }
-  .korisnik span { display: none; }
+  .korisnik-ime { display: none; }
+  .korisnik-kratko { display: inline; }
 }

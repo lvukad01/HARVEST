@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { dohvatiKorisnika, odjava, provjeriPrijavu } from "../sesija";
 import type { Korisnik } from "../sesija";
 
-// Gore desno: "Prijava / Registracija" ili ime korisnika i gumb "Odjava"
+// Gore desno: "Prijava / Registracija" ili ime korisnika (vodi na profil) i gumb "Odjava"
 export default function KorisnikIzbornik() {
   const [korisnik, setKorisnik] = useState<Korisnik | null>(dohvatiKorisnika);
 
@@ -21,9 +21,12 @@ export default function KorisnikIzbornik() {
 
   return (
     <div className="korisnik">
-      <span>
-        {korisnik.firstName} {korisnik.lastName}
-      </span>
+      <a href="/profil" title="Moj profil">
+        <span className="korisnik-ime">
+          {korisnik.firstName} {korisnik.lastName}
+        </span>
+        <span className="korisnik-kratko">Profil</span>
+      </a>
       <button type="button" onClick={odjava}>
         Odjava
       </button>
