@@ -1,0 +1,105 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap");
+
+.navbar {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: #3a6f43;
+}
+
+.sadrzaj {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+  max-width: 1248px;
+  min-height: 72px;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fff;
+  text-decoration: none;
+}
+
+.logoIkona {
+  width: 32px;
+  height: 32px;
+}
+
+.poveznice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prijava,
+.registracija {
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 500;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.prijava {
+  color: #fff;
+}
+
+.prijava:hover {
+  text-decoration: underline;
+}
+
+.registracija {
+  color: #3a6f43;
+  background: #fff;
+  border: 0;
+  cursor: pointer;
+}
+
+.registracija:hover {
+  color: #1f3324;
+  background: #ffd5d5;
+}
+
+/* Ime prijavljenog korisnika; na mobitelu umjesto imena piše "Profil" */
+.ime {
+  white-space: nowrap;
+}
+
+.kratko {
+  display: none;
+}
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 400px) {
+  .logo {
+    font-size: 20px;
+  }
+
+  .ime {
+    display: none;
+  }
+
+  .kratko {
+    display: inline;
+  }
+
+  .prijava,
+  .registracija {
+    padding: 10px 12px;
+  }
+}

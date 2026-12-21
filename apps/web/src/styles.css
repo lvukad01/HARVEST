@@ -1,6 +1,6 @@
 :root {
-  --green-dark: #3A6F43;
-  --green: #3A6F43;
+  --green: #2f6b3a;
+  --green-dark: #234f2b;
   --cream: #f7f3e9;
   --text: #1f2a1f;
   --muted: #6b7466;
@@ -26,47 +26,3 @@ body { margin: 0; }
 }
 .content h1 { color: var(--green-dark); font-size: 2.6rem; margin: 0 0 1rem; }
 .content p { color: var(--muted); font-size: 1.15rem; }
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #FFD5D5;
-  text-decoration: none;
-}
-.logo-ikona {
-  width: 28px;
-  height: 28px;
-}
-
-/* Prijava/odjava u gornjoj traci (SCRUM-48) */
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.korisnik { display: flex; align-items: center; gap: 1rem; }
-.korisnik a { color: white; font-weight: 600; text-decoration: none; }
-.korisnik button {
-  padding: 0.4rem 1rem;
-  font: inherit;
-  font-weight: 600;
-  color: var(--green);
-  background: white;
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.topbar { gap: 1rem; }
-.logo,
-.korisnik a { white-space: nowrap; }
-.korisnik-kratko { display: none; }
-
-/* Mobitel: manji razmaci, umjesto imena korisnika piše samo "Profil" */
-@media (max-width: 480px) {
-  .topbar { padding: 0.75rem 1rem; }
-  .logo { font-size: 1.15rem; }
-  .korisnik { gap: 0.75rem; }
-  .korisnik-ime { display: none; }
-  .korisnik-kratko { display: inline; }
-}
