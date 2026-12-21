@@ -12,9 +12,13 @@ export default function Footer() {
           </p>
           <p>© 2026 HARVEST</p>
           <p className={styles.zasluge}>
-            Ikona logotipa: Magnific,{" "}
-            <a href="https://www.flaticon.com/" target="_blank" rel="noreferrer">
-              Flaticon
+            <a
+              href="https://www.flaticon.com/free-icons/leaf"
+              title="leaf icons"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Leaf icons created by Magnific - Flaticon
             </a>
           </p>
         </section>
