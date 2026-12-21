@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { dohvatiKorisnika, odjava, provjeriPrijavu } from "../sesija";
+import { KORISNIK_PROMIJENJEN, dohvatiKorisnika, odjava, provjeriPrijavu } from "../sesija";
 import type { Korisnik } from "../sesija";
 import styles from "./Navbar.module.css";
 
@@ -9,6 +9,17 @@ export default function KorisnikIzbornik() {
 
   useEffect(() => {
     provjeriPrijavu().then(setKorisnik);
+
+    // Kad se ime promijeni na profilu (ili u drugoj kartici), odmah prikaži novo ime
+    function osvjezi() {
+      setKorisnik(dohvatiKorisnika());
+    }
+    window.addEventListener(KORISNIK_PROMIJENJEN, osvjezi);
+    window.addEventListener("storage", osvjezi);
+    return () => {
+      window.removeEventListener(KORISNIK_PROMIJENJEN, osvjezi);
+      window.removeEventListener("storage", osvjezi);
+    };
   }, []);
 
   if (!korisnik) {
