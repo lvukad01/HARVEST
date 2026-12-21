@@ -1,9 +1,13 @@
+import RegistracijaKupca from "./pages/RegistracijaKupca/RegistracijaKupca";
 import ZahtjevOpg from "./pages/ZahtjevOpg/ZahtjevOpg";
 
 export default function App() {
   // Privremeno, dok tim ne doda React Router
   if (window.location.pathname === "/registracija-opg") {
     return <ZahtjevOpg />;
+  }
+  if (window.location.pathname === "/registracija") {
+    return <RegistracijaKupca />;
   }
 
   return (
