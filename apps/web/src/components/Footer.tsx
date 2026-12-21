@@ -11,6 +11,16 @@ export default function Footer() {
             domaćih proizvoda.
           </p>
           <p>© 2026 HARVEST</p>
+          <p className={styles.zasluge}>
+            <a
+              href="https://www.flaticon.com/free-icons/leaf"
+              title="leaf icons"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Leaf icons created by Magnific - Flaticon
+            </a>
+          </p>
         </section>
 
         <nav aria-label="Podnožje">

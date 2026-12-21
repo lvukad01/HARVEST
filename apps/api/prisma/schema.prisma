@@ -43,6 +43,24 @@ model OpgRequest {
   createdAt   DateTime         @default(now()) @map("created_at")
   userId      Int              @unique @map("user_id")
   user        User             @relation(fields: [userId], references: [id])
+  products    Product[]
 
   @@map("opg_requests")
+}
+
+model Product {
+  id                Int        @id @default(autoincrement())
+  name              String
+  description       String
+  category          String
+  price             Decimal    @db.Decimal(10, 2)
+  unit              String
+  availableQuantity Decimal    @map("available_quantity") @db.Decimal(10, 2)
+  imageUrl          String?    @map("image_url")
+  createdAt         DateTime   @default(now()) @map("created_at")
+  opgId             Int        @map("opg_id")
+  opg               OpgRequest @relation(fields: [opgId], references: [id])
+
+  @@index([opgId])
+  @@map("products")
 }

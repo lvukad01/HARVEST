@@ -1,0 +1,35 @@
+/* Boje stranice za prijavu (ista paleta kao registracija kupca) */
+.stranica {
+  background: #ffd5d5;
+}
+
+.panel {
+  background: #fdaaaa;
+  color: white;
+}
+
+.sadrzaj {
+  color: #3a6f43;
+}
+
+.sadrzaj h1 {
+  color: #3a6f43;
+}
+
+.sadrzaj p a {
+  color: #3a6f43;
+  font-weight: 700;
+}
+
+.polja {
+  display: grid;
+  gap: 18px;
+  max-width: 420px;
+  margin-top: 28px;
+}
+
+.gumbPoveznica {
+  display: inline-block;
+  margin-right: 12px;
+  text-decoration: none;
+}

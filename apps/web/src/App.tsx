@@ -1,5 +1,6 @@
-import Navbar from "./components/Navbar";
 import Katalog from "./pages/Katalog/Katalog";
+import Prijava from "./pages/Prijava/Prijava";
+import Profil from "./pages/Profil/Profil";
 import RegistracijaKupca from "./pages/RegistracijaKupca/RegistracijaKupca";
 import ZahtjevOpg from "./pages/ZahtjevOpg/ZahtjevOpg";
 
@@ -13,12 +14,10 @@ export default function App() {
       return <RegistracijaKupca />;
 
     case "/prijava":
-      return (
-        <>
-          <Navbar />
-          <p style={{ padding: 24, textAlign: "center" }}>Ova stranica je u izradi.</p>
-        </>
-      );
+      return <Prijava />;
+
+    case "/profil":
+      return <Profil />;
 
     default:
       return <Katalog />;
