@@ -69,3 +69,12 @@ export async function odjava() {
   obrisiPrijavu();
   window.location.href = "/";
 }
+
+// Naziv događaja kojim javljamo Navbaru da su se podaci o korisniku promijenili
+export const KORISNIK_PROMIJENJEN = "harvest-korisnik-promijenjen";
+
+// Nakon promjene imena/prezimena na profilu
+export function azurirajKorisnika(korisnik: Korisnik) {
+  localStorage.setItem(KLJUC_KORISNIK, JSON.stringify(korisnik));
+  window.dispatchEvent(new Event(KORISNIK_PROMIJENJEN));
+}

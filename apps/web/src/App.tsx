@@ -1,6 +1,7 @@
 import Navbar from "./components/Navbar";
 import Katalog from "./pages/Katalog/Katalog";
 import Prijava from "./pages/Prijava/Prijava";
+import Profil from "./pages/Profil/Profil";
 import ZahtjevOpg from "./pages/ZahtjevOpg/ZahtjevOpg";
 
 export default function App() {
@@ -11,6 +12,9 @@ export default function App() {
 
     case "/prijava":
       return <Prijava />;
+
+    case "/profil":
+      return <Profil />;
 
     case "/registracija":
       return (
