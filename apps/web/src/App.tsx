@@ -1,3 +1,5 @@
+import KorisnikIzbornik from "./components/KorisnikIzbornik";
+import Prijava from "./pages/Prijava/Prijava";
 import ZahtjevOpg from "./pages/ZahtjevOpg/ZahtjevOpg";
 
 export default function App() {
@@ -5,11 +7,18 @@ export default function App() {
   if (window.location.pathname === "/registracija-opg") {
     return <ZahtjevOpg />;
   }
+  if (window.location.pathname === "/prijava") {
+    return <Prijava />;
+  }
 
   return (
     <div className="page">
       <header className="topbar">
-        <span className="logo">🌾 Harvest</span>
+        <a className="logo" href="/">
+            <img src="/logo.png" alt="" className="logo-ikona" />
+            Harvest
+          </a>
+        <KorisnikIzbornik />
       </header>
       <main className="content">
         <h1>Harvest</h1>
