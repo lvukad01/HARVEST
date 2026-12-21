@@ -1,3 +1,4 @@
+import KorisnikIzbornik from "./KorisnikIzbornik";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
@@ -5,16 +6,10 @@ export default function Navbar() {
     <header className={styles.navbar}>
       <div className={styles.sadrzaj}>
         <a className={styles.logo} href="/">
+          <img src="/logo.png" alt="" className={styles.logoIkona} />
           HARVEST
         </a>
-        <nav className={styles.poveznice} aria-label="Korisnički račun">
-          <a className={styles.prijava} href="/prijava">
-            Prijava
-          </a>
-          <a className={styles.registracija} href="/registracija">
-            Registracija
-          </a>
-        </nav>
+        <KorisnikIzbornik />
       </div>
     </header>
   );

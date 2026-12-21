@@ -11,6 +11,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   box-sizing: border-box;
   max-width: 1248px;
   min-height: 72px;
@@ -19,11 +20,19 @@
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: 26px;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: #fff;
   text-decoration: none;
+}
+
+.logoIkona {
+  width: 32px;
+  height: 32px;
 }
 
 .poveznice {
@@ -35,6 +44,7 @@
 .prijava,
 .registracija {
   padding: 10px 18px;
+  font: inherit;
   font-weight: 500;
   border-radius: 6px;
   text-decoration: none;
@@ -51,6 +61,8 @@
 .registracija {
   color: #3a6f43;
   background: #fff;
+  border: 0;
+  cursor: pointer;
 }
 
 .registracija:hover {
@@ -58,12 +70,30 @@
   background: #ffd5d5;
 }
 
-.navbar a:focus-visible {
+/* Ime prijavljenog korisnika */
+.ime {
+  padding: 10px 8px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 2px;
 }
 
 @media (max-width: 400px) {
+  .logo {
+    font-size: 20px;
+  }
+
+  .ime {
+    display: none;
+  }
+
   .prijava,
   .registracija {
     padding: 10px 12px;

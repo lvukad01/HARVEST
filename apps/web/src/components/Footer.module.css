@@ -45,6 +45,17 @@
   outline-offset: 2px;
 }
 
+.footer .zasluge {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.footer .zasluge a {
+  display: inline;
+  padding: 0;
+  text-decoration: underline;
+}
+
 .poveznice {
   display: grid;
   grid-template-columns: repeat(2, max-content);
