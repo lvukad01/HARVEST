@@ -167,7 +167,7 @@ export const PROBNI_PROIZVODI: Proizvod[] = [
     kategorija: "Ostalo",
     fotografija: "/proizvodi/maslinovo-ulje.jpg",
     cijena: 14,
-    mjernaJedinica: "l",
+    mjernaJedinica: "L",
     raspolozivaKolicina: 25,
     opg: MASLINA,
   },

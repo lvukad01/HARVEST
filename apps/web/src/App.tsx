@@ -8,7 +8,6 @@ export default function App() {
     case "/registracija-opg":
       return <ZahtjevOpg />;
 
-    // TODO: zamijeniti pravim stranicama iz SCRUM-48 (prijava) i SCRUM-43 (registracija)
     case "/prijava":
     case "/registracija":
       return (
