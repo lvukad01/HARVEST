@@ -11,10 +11,8 @@ export class ProductsService {
 
   async list({ stranica, velicina, pojam, kategorija, mjesto }: ListProductsDto) {
     const where: Prisma.ProductWhereInput = {
-      opg: {
-        status: OpgRequestStatus.APPROVED,
-        ...(mjesto && { address: { endsWith: `, ${mjesto}`, mode: 'insensitive' } }),
-      },
+      opg: { status: OpgRequestStatus.APPROVED },
+      ...(mjesto && { opgId: { in: await this.approvedOpgIdsIn(mjesto) } }),
       ...(pojam && { name: { contains: pojam, mode: 'insensitive' } }),
       ...(kategorija && { category: kategorija }),
     };
@@ -39,11 +37,21 @@ export class ProductsService {
       select: { category: true, opg: { select: { address: true } } },
     });
 
-    const sorted = (values: string[]) => [...new Set(values)].sort((a, b) => a.localeCompare(b, 'hr'));
+    const sorted = (values: string[]) => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'hr'));
     return {
       kategorije: sorted(products.map((product) => product.category)),
       mjesta: sorted(products.map((product) => this.placeFromAddress(product.opg.address))),
     };
+  }
+
+  private async approvedOpgIdsIn(mjesto: string) {
+    const opgs = await this.prisma.opgRequest.findMany({
+      where: { status: OpgRequestStatus.APPROVED },
+      select: { id: true, address: true },
+    });
+    return opgs
+      .filter((opg) => this.placeFromAddress(opg.address).localeCompare(mjesto, 'hr', { sensitivity: 'accent' }) === 0)
+      .map((opg) => opg.id);
   }
 
   private placeFromAddress(address: string) {
