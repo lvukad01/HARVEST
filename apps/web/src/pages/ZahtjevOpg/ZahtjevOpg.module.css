@@ -1,0 +1,253 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap");
+
+/* Paleta: https://colorhunt.co/palette/59ac773a6f43fdaaaaffd5d5 */
+.stranica {
+  --zelena: #59ac77;
+  --tamnozelena: #3a6f43;
+  --svijetloroza: #ffd5d5;
+  --tekst: #1f3324;
+  --greska: #a3201a;
+
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: 100vh;
+  background: #fff;
+  color: var(--tekst);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Lijeva strana: štand */
+.panel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100vh;
+  padding: 56px 48px 40px;
+  background: var(--tamnozelena);
+  color: #fff;
+}
+
+.slogan {
+  max-width: 11em;
+  margin: 0;
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.podslogan {
+  max-width: 26em;
+  margin: 16px 0 0;
+  font-size: 18px;
+}
+
+.stand {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  margin-top: 24px;
+  font-family: inherit;
+}
+
+.natpis {
+  transform-origin: 240px 130px;
+  animation: njihanje 900ms ease-out;
+}
+
+.privjesak {
+  transform-origin: 240px 374px;
+  animation: njihanje 1200ms ease-out;
+}
+
+@keyframes njihanje {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(3deg); }
+  50% { transform: rotate(-2deg); }
+  75% { transform: rotate(1deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Desna strana: forma */
+.sadrzaj {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  margin: auto;
+  padding: 48px 56px;
+}
+
+.sadrzaj h1 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--tamnozelena);
+}
+
+.sadrzaj h2 {
+  margin: 32px 0 14px;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--tamnozelena);
+}
+
+.uvod {
+  margin: 8px 0 0;
+}
+
+.mreza {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.polje label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.polje input,
+.polje textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1.5px solid var(--zelena);
+  border-radius: 10px;
+}
+
+.polje textarea {
+  display: block;
+  resize: vertical;
+}
+
+.polje input:hover,
+.polje textarea:hover {
+  border-color: var(--tamnozelena);
+}
+
+.polje input:focus,
+.polje textarea:focus {
+  border-color: var(--tamnozelena);
+  outline: 2px solid var(--tamnozelena);
+  outline-offset: 0;
+}
+
+.polje [aria-invalid="true"] {
+  border-color: var(--greska);
+}
+
+.polje input::placeholder,
+.polje textarea::placeholder {
+  color: #5f6b61;
+  opacity: 1;
+}
+
+.opis {
+  margin-top: 18px;
+}
+
+.greska,
+.opcaGreska {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--greska);
+}
+
+.opcaGreska {
+  margin-top: 18px;
+}
+
+.gumb {
+  margin-top: 28px;
+  padding: 15px 36px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--tamnozelena);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.gumb:hover {
+  color: var(--tekst);
+  background: var(--zelena);
+}
+
+.gumb:focus-visible {
+  outline: 3px solid var(--zelena);
+  outline-offset: 3px;
+}
+
+.gumb:disabled {
+  color: #fff;
+  background: #5a6655;
+  cursor: wait;
+}
+
+.potvrda p {
+  max-width: 32em;
+  margin: 20px 0 0;
+  font-size: 18px;
+}
+
+.oznaka {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 16px;
+  font-weight: 500;
+  background: var(--svijetloroza);
+  border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+  .stranica {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .panel {
+    position: static;
+    height: auto;
+    padding: 32px 24px 24px;
+  }
+
+  .stand {
+    flex: none;
+    height: 260px;
+  }
+
+  .sadrzaj {
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+  }
+}
+
+@media (max-width: 560px) {
+  .mreza {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gumb {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .natpis,
+  .privjesak {
+    animation: none;
+  }
+}

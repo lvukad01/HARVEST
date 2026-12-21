@@ -1,12 +1,17 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
 import * as bcrypt from 'bcryptjs';
+import { JwtService } from '@nestjs/jwt';
 import { Prisma, Role } from '../generated/prisma/client';
 import { UsersService } from '../users/users.service';
+import { LoginDto } from './login.dto';
 import { RegisterDto } from './register.dto';
 
 @Injectable()
 export class AuthService {
-  constructor(private readonly users: UsersService) {}
+  constructor(
+    private readonly users: UsersService,
+    private readonly jwt: JwtService,
+  ) {}
 
   async register(dto: RegisterDto) {
     if (await this.users.findByEmail(dto.email)) {
@@ -28,5 +33,25 @@ export class AuthService {
       }
       throw err;
     }
+  }
+
+  async login(dto: LoginDto) {
+    const user = await this.users.findByEmail(dto.email);
+    if (!user || !(await bcrypt.compare(dto.password, user.passwordHash))) {
+      throw new UnauthorizedException('Email ili lozinka nisu ispravni');
+    }
+
+    const accessToken = await this.jwt.signAsync({ sub: user.id });
+    return {
+      accessToken,
+      tokenType: 'Bearer',
+      user: this.users.toPublic(user),
+    };
+  }
+
+  logout() {
+    return {
+      message: 'Odjava je uspješna. Uklonite access token iz klijentske pohrane.',
+    };
   }
 }
