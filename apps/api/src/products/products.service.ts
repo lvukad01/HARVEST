@@ -33,6 +33,23 @@ export class ProductsService {
     return { podaci: products.map((product) => this.toPublic(product)), ukupno, stranica, velicina };
   }
 
+  async filters() {
+    const products = await this.prisma.product.findMany({
+      where: { opg: { status: OpgRequestStatus.APPROVED } },
+      select: { category: true, opg: { select: { address: true } } },
+    });
+
+    const sorted = (values: string[]) => [...new Set(values)].sort((a, b) => a.localeCompare(b, 'hr'));
+    return {
+      kategorije: sorted(products.map((product) => product.category)),
+      mjesta: sorted(products.map((product) => this.placeFromAddress(product.opg.address))),
+    };
+  }
+
+  private placeFromAddress(address: string) {
+    return address.split(',').at(-1)!.trim();
+  }
+
   private toPublic(product: ProductWithOpg) {
     const { opg } = product;
     return {
@@ -47,7 +64,7 @@ export class ProductsService {
       opg: {
         id: opg.id,
         naziv: opg.name,
-        mjesto: opg.address.split(',').at(-1)!.trim(),
+        mjesto: this.placeFromAddress(opg.address),
         opis: opg.description ?? '',
         kontakt: opg.contact,
       },

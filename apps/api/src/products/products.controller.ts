@@ -12,4 +12,10 @@ export class ProductsController {
   list(@Query() query: ListProductsDto) {
     return this.products.list(query);
   }
+
+  @Public()
+  @Get('filteri')
+  filters() {
+    return this.products.filters();
+  }
 }
