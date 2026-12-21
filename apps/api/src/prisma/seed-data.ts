@@ -126,7 +126,7 @@ export const SEED_OPGS = [
         description: 'Ekstra djevičansko ulje, hladno prešano.',
         category: 'Ostalo',
         price: 14,
-        unit: 'l',
+        unit: 'L',
         availableQuantity: 25,
         imageUrl: '/proizvodi/maslinovo-ulje.jpg',
       },
